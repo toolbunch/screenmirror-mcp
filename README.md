@@ -3,7 +3,7 @@
 **Version 3.0.1**
 
 An MCP server that lets an AI agent drive an iPhone or iPad mirrored in
-[Screen Mirror](https://apps.apple.com/app/screen-mirror-and-control/id1612180624) for macOS: press keys, type text, move and click the
+[Screen Mirror](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8) for macOS: press keys, type text, move and click the
 pointer, scroll, press the device's Home and volume buttons, and take a screenshot to see
 what happened.
 
@@ -13,7 +13,7 @@ the device itself, so this server needs no Accessibility or Screen Recording per
 no window focus — only macOS's permission to control Screen Mirror (Automation), which
 macOS asks for the first time a tool is used.
 
-**Requirements**: macOS, **Screen Mirror 2.52 or later** ([Mac App Store](https://apps.apple.com/app/screen-mirror-and-control/id1612180624)), a
+**Requirements**: macOS, **Screen Mirror 2.52 or later** ([Mac App Store](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8)), a
 device mirrored with control connected, and Node.js 18+ (Claude Desktop brings its own). The pointer needs
 **AssistiveTouch on the device** (Settings > Accessibility > Touch > AssistiveTouch).
 
@@ -21,7 +21,7 @@ device mirrored with control connected, and Node.js 18+ (Claude Desktop brings i
 
 This server drives the **Screen Mirror and Control** app, which is on the Mac App Store:
 
-**[Screen Mirror and Control on the Mac App Store](https://apps.apple.com/app/screen-mirror-and-control/id1612180624)**
+**[Screen Mirror and Control on the Mac App Store](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8)**
 
 It needs **version 2.52 or later**, the first with the AppleScript commands this server
 uses. Earlier versions fail with error -1708; update Screen Mirror from the App Store
@@ -154,7 +154,7 @@ released together with its modifier.
 | 1007 | Cancelled by `release` |
 | -600 | Screen Mirror is not running |
 | -1743 | Automation permission denied |
-| -1708 | Screen Mirror is older than 2.52 and cannot be scripted: update it from the [Mac App Store](https://apps.apple.com/app/screen-mirror-and-control/id1612180624) |
+| -1708 | Screen Mirror is older than 2.52 and cannot be scripted: update it from the [Mac App Store](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8) |
 
 If Screen Mirror's interface version is not 1, every tool fails with an error that starts
 with `INCOMPATIBLE`, says no tool will work, names both versions, and says whether Screen
@@ -240,5 +240,5 @@ project's conventions.
 
 MIT License: see [LICENSE](LICENSE). Copyright 2026 Toolbunch LLC. Screen Mirror itself is
 a separate app, from the
-[Mac App Store](https://apps.apple.com/app/screen-mirror-and-control/id1612180624), and is
+[Mac App Store](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8), and is
 not covered by this license.
