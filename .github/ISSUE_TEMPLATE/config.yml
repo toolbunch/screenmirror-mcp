@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions, comments and private reports
+    url: mailto:tools@toolbunch.com
+    about: Email Toolbunch for anything that shouldn't be public, including security reports and purchase questions.
+  - name: Get Screen Mirror
+    url: https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8
+    about: Screen Mirror and Control on the Mac App Store.

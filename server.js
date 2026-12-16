@@ -18,6 +18,11 @@ const APP_ID = 'com.toolbunch.screenmirror';
 // it made to the commands and the step language.
 const INTERFACES = [1];
 const MAX_TEXT = 2000;
+// Screen Mirror is a Mac app and this server reaches it through osascript. On any other
+// platform the server still starts and lists its tools, so the client connects and the agent
+// can tell the user why, but every call fails with this message and nothing is run.
+const MAC = process.platform === 'darwin';
+const NOT_MAC = `Screen Mirror MCP runs only on macOS, where the Screen Mirror app runs; this computer is ${process.platform}. Nothing was sent. Tell the user to install it on a Mac.`;
 
 function log(msg) {
   process.stderr.write(`${new Date().toISOString()} [screenmirror-mcp] ${msg}\n`);
@@ -405,6 +410,7 @@ async function runTool(tool, a) {
 async function callTool(params) {
   const tool = byName[params?.name];
   if (!tool) return { error: { code: -32602, message: `Unknown tool: ${params?.name}` } };
+  if (!MAC) return { result: { content: [{ type: 'text', text: NOT_MAC }], isError: true } };
   try {
     const out = await runTool(tool, params.arguments || {});
     const result = typeof out === 'string' ? { content: [{ type: 'text', text: out }] } : out;
@@ -475,3 +481,4 @@ for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(sig, () => shutdow
 process.stdout.on('error', () => {});
 
 log(`starting v${VERSION}`);
+if (!MAC) log(`runs only on macOS (platform: ${process.platform}); every tool call will fail`);

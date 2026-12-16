@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest something screenmirror-mcp should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What you want to do
+      description: The task you're trying to get an agent to do on the device, and what gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: Optional. How you'd like it to work.

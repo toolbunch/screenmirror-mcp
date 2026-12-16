@@ -18,13 +18,19 @@
 - `package.json`: the npm package (`npx screenmirror-mcp`), and the single source of the version.
 - `.claude-plugin/`, `.mcp.json`, `skills/drive-mirrored-phone/SKILL.md`: the Claude Code plugin.
   The repo is its own plugin marketplace.
-- `scripts/`: `sync-version.mjs`, `make-reference.mjs`, `pack.sh`.
+- `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`: the same plugin for Codex. It
+  reuses `.mcp.json` and `skills/`.
+- `scripts/`: `sync-version.mjs`, `make-reference.mjs`, `pack.sh`, `check.mjs`.
+- `.github/`: issue templates, `check.yml` (runs `npm run check` on every PR) and `release.yml`
+  (on a `v*` tag: publishes to npm and creates the GitHub Release with the `.mcpb`).
+- `CHANGELOG.md`: one section per version, `## <version>`. The release notes are taken from it.
 - `docs/REFERENCE.md`: the exact text each client is given. It is generated.
 
 ## Commands
 
 ```bash
-npm run sync-version   # copy package.json's version into manifest.json and .claude-plugin/*
+npm run sync-version   # copy package.json's version into manifest.json and the plugin manifests
+npm run check          # offline checks; CI runs the same
 npm run reference      # regenerate docs/REFERENCE.md from the server's own replies
 npm run pack:mcpb      # dist/screenmirror-mcp-<version>.mcpb
 npm pack --dry-run     # what npm would publish
@@ -34,8 +40,23 @@ There is no automated test suite. Anything that sends input must be tried agains
 mirrored device with Screen Mirror running. Offline, you can test only the protocol (see the
 smoke test in the README) and the argument errors: a bad key, a bad combo, an empty script.
 
+## Issues and pull requests
+
+Report bugs and ideas in GitHub Issues. For a larger change, open an issue first so we can
+agree on it before you write the code. Anything private, including security problems, goes to
+tools@toolbunch.com.
+
 ## Conventions
 
+- **The server runs only on macOS.** Off macOS it still answers `initialize` and `tools/list`,
+  but every tool call returns the macOS-only error without running anything.
+- **Every App Store link carries a campaign**, so sales can be traced to where the link was:
+  `https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=CHANNEL&mt=8`, where
+  `CHANNEL` is `github` (README, docs, GitHub files), `mcpb` (`manifest.json`),
+  `claude-plugin` (Claude Code plugin and skill), `codex-plugin` (Codex manifest) or `npm`.
+  `npm run check` rejects any other App Store URL.
+- **Change the version only in `package.json`**, run `npm run sync-version`, and add a
+  `CHANGELOG.md` section for it.
 - **Server instructions and tool descriptions are runtime payload**, sent to the model with every
   request. Keep them to what an agent needs at the moment it calls the tool. Longer guidance goes in
   the skill or the README.
@@ -43,7 +64,6 @@ smoke test in the README) and the argument errors: a bad key, a bad combo, an em
 - **Adding or removing a tool means changing four places:** `server.js`, the `tools` array in
   `manifest.json`, the README tool table, and `docs/REFERENCE.md` (regenerated). Adding, dropping or
   changing a tool is a minor version bump.
-- **Change the version only in `package.json`**, then run `npm run sync-version`.
 - **`INTERFACES` in `server.js` lists the Screen Mirror interface versions this server speaks.**
   Screen Mirror reports its version through its `interface version` command. `listMirrors()` checks
   it, and every tool that reaches a mirror goes through `listMirrors()`.

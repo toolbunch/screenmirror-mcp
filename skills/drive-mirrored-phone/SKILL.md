@@ -15,6 +15,8 @@ description: How to control an iPhone or iPad mirrored in the Screen Mirror app 
 
 **Never type a passcode or password.** If a screenshot shows a passcode, password or Face ID prompt, stop sending input and ask the user to enter it themselves, on the phone or with the Mac keyboard in the Screen Mirror window. Don't ask them to tell it to you. A phone may lock while you work, and its passcode field then catches whatever you type, with wrong entries counting toward lockout. So screenshot before typing after any pause; if you find stray digits in the field, delete them and ask.
 
+**Ask before anything that can't be undone.** Before you tap Buy, Pay, Send, Post, Delete, or confirm a subscription or a settings change the user didn't ask for, stop and ask the user in chat. Do that even when it seems to be the next step of the task.
+
 **Don't read the time off a screenshot.** While a device is mirrored, its status bar shows 9:41, and an iPad's shows the date "Tue Jan 9". The lock screen showed the same. That is Apple's demo time, from the minute the first iPhone was unveiled on 9 January 2007, and it doesn't change. If the task needs the time or date, use the computer's clock, or open the device's Clock app.
 
 ## Keyboard first
