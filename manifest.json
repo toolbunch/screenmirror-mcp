@@ -1,0 +1,69 @@
+{
+  "manifest_version": "0.3",
+  "name": "screenmirror-mcp",
+  "display_name": "Screen Mirror MCP",
+  "version": "3.0.1",
+  "description": "Drive an iPhone or iPad mirrored in the Screen Mirror app: keys, text, pointer, system buttons and screenshots.",
+  "long_description": "Screen Mirror MCP lets Claude control a device mirrored in the Screen Mirror app for macOS, through Screen Mirror's own scripting interface. Claude can press keys and type text, move and click the pointer, scroll, press the device's Home, volume and other system buttons, and take a screenshot to see the result.\n\nRequires macOS, Screen Mirror 2.52 or later (Mac App Store: https://apps.apple.com/app/screen-mirror-and-control/id1612180624), and a mirrored device with control connected. The pointer needs AssistiveTouch on the device (Settings > Accessibility > Touch). The first time it is used, macOS asks to let Claude control Screen Mirror (System Settings > Privacy & Security > Automation).",
+  "author": {
+    "name": "Toolbunch LLC"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/toolbunch/screenmirror-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/toolbunch/screenmirror-mcp"
+  },
+  "icon": "ScreenMirror.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "list_mirrors",
+      "description": "List the devices Screen Mirror knows and which can be controlled now"
+    },
+    {
+      "name": "screenshot",
+      "description": "The mirrored screen as an image"
+    },
+    {
+      "name": "play",
+      "description": "Send a step script: mouse, keys, system buttons, waits"
+    },
+    {
+      "name": "type_text",
+      "description": "Type text on the device keyboard"
+    },
+    {
+      "name": "press_keys",
+      "description": "Press keys or combos such as cmd+space"
+    },
+    {
+      "name": "release",
+      "description": "Release everything held and stop a running play"
+    }
+  ],
+  "keywords": [
+    "screen mirror",
+    "iphone",
+    "ipad",
+    "mirroring",
+    "automation"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

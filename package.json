@@ -1,0 +1,39 @@
+{
+  "name": "screenmirror-mcp",
+  "version": "3.0.1",
+  "description": "MCP server that drives an iPhone or iPad mirrored in the Screen Mirror app: keys, text, pointer, system buttons and screenshots.",
+  "license": "MIT",
+  "author": "Toolbunch LLC",
+  "homepage": "https://github.com/toolbunch/screenmirror-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toolbunch/screenmirror-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "screen-mirror",
+    "iphone",
+    "ipad",
+    "macos"
+  ],
+  "bin": {
+    "screenmirror-mcp": "server.js"
+  },
+  "main": "server.js",
+  "files": [
+    "server.js",
+    "LICENSE"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "sync-version": "node scripts/sync-version.mjs",
+    "reference": "node scripts/make-reference.mjs > docs/REFERENCE.md",
+    "pack:mcpb": "scripts/pack.sh"
+  }
+}
