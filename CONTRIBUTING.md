@@ -18,10 +18,11 @@
 - `package.json`: the npm package (`npx screenmirror-mcp`), and the single source of the version.
 - `.claude-plugin/`, `.mcp.json`, `skills/drive-mirrored-phone/SKILL.md`: the Claude Code plugin.
   The repo is its own plugin marketplace.
-- `.codex-plugin/plugin.json`, `.codex-plugin/mcp.json`, `.agents/plugins/marketplace.json`: the
-  same plugin for Codex, reusing `skills/`. Codex doesn't expand `${CLAUDE_PLUGIN_ROOT}` and
-  starts servers in the user's working folder, so its `mcp.json` runs `node server.js` with
-  `"cwd": "."`, which Codex resolves to the plugin folder.
+- `plugin.json`, `mcp.json`, `.agents/plugins/marketplace.json`: the same plugin in the portable
+  [Agent Plugins](https://agent-plugins.org/) format, which Codex reads. It reuses `skills/`.
+  `mcp.json` names the server as `${PLUGIN_ROOT}/server.js`; `.mcp.json` uses
+  `${CLAUDE_PLUGIN_ROOT}`, which only Claude Code expands, so keep the two in step. Codex-only
+  settings (display name, icon, links) go under `extensions."com.openai"` in `plugin.json`.
 - `scripts/`: `sync-version.mjs`, `make-reference.mjs`, `pack.sh`, `check.mjs`.
 - `.github/`: issue templates, `check.yml` (runs `npm run check` on every PR) and `release.yml`
   (on a `v*` tag: publishes to npm and creates the GitHub Release with the `.mcpb`).
@@ -55,7 +56,7 @@ tools@toolbunch.com.
 - **Every App Store link carries a campaign**, so sales can be traced to where the link was:
   `https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=CHANNEL&mt=8`, where
   `CHANNEL` is `github` (README, docs, GitHub files), `mcpb` (`manifest.json`),
-  `claude-plugin` (Claude Code plugin and skill), `codex-plugin` (Codex manifest) or `npm`.
+  `claude-plugin` (Claude Code plugin and skill), `codex-plugin` (root `plugin.json`) or `npm`.
   `npm run check` rejects any other App Store URL.
 - **Change the version only in `package.json`**, run `npm run sync-version`, and add a
   `CHANGELOG.md` section for it.

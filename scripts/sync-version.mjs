@@ -9,7 +9,7 @@ const { version } = read('package.json');
 for (const file of [
   'manifest.json',
   '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json',
-  '.codex-plugin/plugin.json', '.agents/plugins/marketplace.json',
+  'plugin.json', '.agents/plugins/marketplace.json',
 ]) {
   const json = read(file);
   if (json.plugins) json.plugins.forEach((p) => { p.version = version; });

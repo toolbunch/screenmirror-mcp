@@ -43,7 +43,7 @@ check('off macOS: every tool call fails with the macOS-only message', () => {
 });
 
 check('versions match package.json', () => {
-  for (const f of ['manifest.json', '.claude-plugin/plugin.json', '.codex-plugin/plugin.json']) {
+  for (const f of ['manifest.json', '.claude-plugin/plugin.json', 'plugin.json']) {
     assert(json(f).version === version, `${f} says ${json(f).version}`);
   }
   for (const f of ['.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json']) {

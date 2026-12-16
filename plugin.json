@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "screenmirror",
+  "version": "3.0.2",
+  "description": "Drive an iPhone or iPad mirrored in the Screen Mirror app: keys, text, pointer, system buttons and screenshots.",
+  "author": {
+    "name": "Toolbunch LLC",
+    "email": "tools@toolbunch.com",
+    "url": "https://toolbunch.com"
+  },
+  "homepage": "https://toolbunch.com/screenmirror-mcp/",
+  "repository": "https://github.com/toolbunch/screenmirror-mcp",
+  "license": "MIT",
+  "keywords": [
+    "screen-mirror",
+    "iphone",
+    "ipad",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Screen Mirror",
+        "shortDescription": "Drive a mirrored iPhone or iPad",
+        "longDescription": "Lets Codex control an iPhone or iPad mirrored in the Screen Mirror app for macOS: keys, text, pointer, system buttons and screenshots. Requires macOS and Screen Mirror 2.52 or later: https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=codex-plugin&mt=8",
+        "developerName": "Toolbunch LLC",
+        "category": "Productivity",
+        "websiteURL": "https://toolbunch.com/screenmirror-mcp/",
+        "privacyPolicyURL": "https://toolbunch.com/screenmirror-mcp/privacy-policy/",
+        "composerIcon": "./assets/ScreenMirror.png",
+        "logo": "./assets/ScreenMirror.png"
+      }
+    }
+  }
+}
