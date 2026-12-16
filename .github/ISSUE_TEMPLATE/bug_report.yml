@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in screenmirror-mcp doesn't work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please don't paste passcodes, passwords or screenshots with personal data.
+        For anything private, email tools@toolbunch.com instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked the agent to do, what it did, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error text
+      description: The tool result or error message, word for word.
+      render: text
+  - type: input
+    id: mcp
+    attributes:
+      label: screenmirror-mcp version
+      placeholder: "3.0.2"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Screen Mirror version
+      description: Screen Mirror > About Screen Mirror.
+      placeholder: "2.52"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "26.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Client
+      options:
+        - Claude Desktop (.mcpb)
+        - Claude Code (plugin)
+        - Claude Code (claude mcp add)
+        - Codex
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      placeholder: "iPhone 15, iOS 26.1"

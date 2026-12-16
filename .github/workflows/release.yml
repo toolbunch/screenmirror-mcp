@@ -1,0 +1,47 @@
+# Runs when a version tag is pushed: git tag v3.0.3 && git push origin v3.0.3
+# Publishes to npm through npm's trusted publishing (no token is stored; set it up once on
+# npmjs.com, see the package's Settings > Trusted Publisher) and creates the GitHub Release
+# with the Claude Desktop extension attached.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # create the GitHub Release
+  id-token: write # npm trusted publishing and provenance
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Tag matches package.json
+        run: |
+          VERSION="$(node -p 'require("./package.json").version')"
+          test "v$VERSION" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME but package.json says $VERSION"; exit 1; }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+      - run: npm run check
+      - name: Publish to npm (skipped if this version is already there)
+        run: |
+          if npm view "screenmirror-mcp@$VERSION" version >/dev/null 2>&1; then
+            echo "screenmirror-mcp@$VERSION is already on npm"
+          else
+            npm install -g npm@latest
+            npm publish --provenance --access public
+          fi
+      - name: Build the .mcpb
+        run: npm run pack:mcpb
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="## $VERSION" '$0==v{on=1;next} /^## /{on=0} on' CHANGELOG.md > notes.md
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
+            && gh release upload "$GITHUB_REF_NAME" "dist/screenmirror-mcp-$VERSION.mcpb" --clobber \
+            || gh release create "$GITHUB_REF_NAME" "dist/screenmirror-mcp-$VERSION.mcpb" --title "screenmirror-mcp $VERSION" --notes-file notes.md

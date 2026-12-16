@@ -6,7 +6,11 @@ const root = new URL('..', import.meta.url);
 const read = (f) => JSON.parse(fs.readFileSync(new URL(f, root), 'utf8'));
 const { version } = read('package.json');
 
-for (const file of ['manifest.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json']) {
+for (const file of [
+  'manifest.json',
+  '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json',
+  'plugin.json', '.agents/plugins/marketplace.json',
+]) {
   const json = read(file);
   if (json.plugins) json.plugins.forEach((p) => { p.version = version; });
   else json.version = version;

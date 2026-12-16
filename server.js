@@ -18,6 +18,11 @@ const APP_ID = 'com.toolbunch.screenmirror';
 // it made to the commands and the step language.
 const INTERFACES = [1];
 const MAX_TEXT = 2000;
+// Screen Mirror is a Mac app and this server reaches it through osascript. On any other
+// platform the server still starts and lists its tools, so the client connects and the agent
+// can tell the user why, but every call fails with this message and nothing is run.
+const MAC = process.platform === 'darwin';
+const NOT_MAC = `Screen Mirror MCP runs only on macOS, where the Screen Mirror app runs; this computer is ${process.platform}. Nothing was sent. Tell the user to install it on a Mac.`;
 
 function log(msg) {
   process.stderr.write(`${new Date().toISOString()} [screenmirror-mcp] ${msg}\n`);
@@ -95,7 +100,8 @@ const ERRORS = {
 
 function osa(name, args = [], timeoutSec = 30) {
   return new Promise((resolve, reject) => {
-    execFile('/usr/bin/osascript', ['-e', SCRIPTS[name], ...args.map(String)],
+    // `--` ends osascript's options, so an argument such as -1 isn't read as one.
+    execFile('/usr/bin/osascript', ['-e', SCRIPTS[name], '--', ...args.map(String)],
       { timeout: (timeoutSec + 5) * 1000, maxBuffer: 1 << 20 },
       (err, stdout, stderr) => {
         if (!err) return resolve(stdout.replace(/\n$/, ''));
@@ -117,7 +123,12 @@ async function listMirrors() {
   checkInterface(Number(version));
   return lines.filter(Boolean).map((line) => {
     const [name, id, control] = line.split('\t');
-    return { name, window_id: Number(id), mirrored: Number(id) !== 0, control: control === 'true' };
+    // A device that is connected but has no window on screen reports a negative id (-1), for
+    // example when Screen Mirror's trial has ended. Only a positive id is a mirror.
+    const windowId = Number(id) > 0 ? Number(id) : 0;
+    const mirror = { name, window_id: windowId, mirrored: windowId !== 0, control: control === 'true' };
+    if (Number(id) < 0) mirror.connected_without_window = true;
+    return mirror;
   });
 }
 
@@ -125,6 +136,12 @@ function checkInterface(version) {
   if (INTERFACES.includes(version)) return;
   const update = version > Math.max(...INTERFACES) ? 'screenmirror-mcp' : 'Screen Mirror (Mac App Store)';
   throw new ToolError(`INCOMPATIBLE: this Screen Mirror cannot be driven by this server, so no tool will work until ${update} is updated. Screen Mirror's scripting interface is version ${version}; screenmirror-mcp ${VERSION} speaks ${INTERFACES.join(', ')}. Nothing was sent. Stop and tell the user to update ${update}.`);
+}
+
+/** For devices that are connected but have no mirror window open. */
+function windowless(list) {
+  const names = list.map((m) => m.name).join(', ');
+  return `${names} ${list.length === 1 ? 'is' : 'are'} connected, but Screen Mirror has no window open for ${list.length === 1 ? 'it' : 'them'}, so nothing can be sent. Ask the user to open the device in Screen Mirror. If Screen Mirror says its free trial has ended, the user has to buy it in the Mac App Store first: https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8`;
 }
 
 /** A mirror by window id or name; with none given, the only one being mirrored. */
@@ -135,6 +152,8 @@ async function resolveMirror(arg) {
   if (arg === undefined || arg === null || arg === '') {
     if (live.length === 1) return live[0];
     if (live.length === 0) {
+      const hidden = all.filter((m) => m.connected_without_window);
+      if (hidden.length) throw new ToolError(windowless(hidden));
       throw new ToolError(`No device is being mirrored. Ask the user to start mirroring in Screen Mirror.${all.length ? ` Known mirrors: ${all.map((m) => m.name).join(', ')}.` : ''}`);
     }
     throw new ToolError(`Several devices are mirrored; pass mirror as one of: ${names(live)}.`);
@@ -143,6 +162,7 @@ async function resolveMirror(arg) {
   const found = live.find((m) => String(m.window_id) === s)
     || all.find((m) => m.name.toLowerCase() === s.toLowerCase());
   if (!found) throw new ToolError(`No mirror "${s}". Mirrored now: ${names(live) || 'none'}.`);
+  if (found.connected_without_window) throw new ToolError(windowless([found]));
   if (!found.mirrored) throw new ToolError(`${found.name} is not being mirrored now. Ask the user to start mirroring it.`);
   return found;
 }
@@ -405,6 +425,7 @@ async function runTool(tool, a) {
 async function callTool(params) {
   const tool = byName[params?.name];
   if (!tool) return { error: { code: -32602, message: `Unknown tool: ${params?.name}` } };
+  if (!MAC) return { result: { content: [{ type: 'text', text: NOT_MAC }], isError: true } };
   try {
     const out = await runTool(tool, params.arguments || {});
     const result = typeof out === 'string' ? { content: [{ type: 'text', text: out }] } : out;
@@ -475,3 +496,4 @@ for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(sig, () => shutdow
 process.stdout.on('error', () => {});
 
 log(`starting v${VERSION}`);
+if (!MAC) log(`runs only on macOS (platform: ${process.platform}); every tool call will fail`);

@@ -1,6 +1,6 @@
 # screenmirror-mcp
 
-**Version 3.0.1**
+**Version 3.0.2**
 
 An MCP server that lets an AI agent drive an iPhone or iPad mirrored in
 [Screen Mirror](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8) for macOS: press keys, type text, move and click the
@@ -14,8 +14,11 @@ no window focus — only macOS's permission to control Screen Mirror (Automation
 macOS asks for the first time a tool is used.
 
 **Requirements**: macOS, **Screen Mirror 2.52 or later** ([Mac App Store](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8)), a
-device mirrored with control connected, and Node.js 18+ (Claude Desktop brings its own). The pointer needs
+device mirrored with control connected, and Node.js 20+ (Claude Desktop brings its own). The pointer needs
 **AssistiveTouch on the device** (Settings > Accessibility > Touch > AssistiveTouch).
+
+**macOS only.** Screen Mirror is a Mac app, so this server works only on a Mac. On Windows or
+Linux it still starts, but every tool returns an error saying it runs only on macOS.
 
 ## Get Screen Mirror
 
@@ -52,7 +55,16 @@ To run from a checkout instead of npm, use `"command": "node", "args": ["/path/t
 
 ### Codex
 
-`~/.codex/config.toml`:
+As a plugin, which adds the server and the `drive-mirrored-phone` skill:
+
+```bash
+codex plugin marketplace add toolbunch/screenmirror-mcp
+```
+
+Then run `codex`, type `/plugins`, and install **Screen Mirror**. Start a new session to use it.
+Codex asks you to approve each Screen Mirror tool call unless you allow them for the session.
+
+Or the server only, in `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.screenmirror]
@@ -62,7 +74,8 @@ args = ["-y", "screenmirror-mcp"]
 
 ### Claude Desktop
 
-Download `screenmirror-mcp-<version>.mcpb` from the releases and double-click it.
+Download `screenmirror-mcp-<version>.mcpb` from the
+[releases](https://github.com/toolbunch/screenmirror-mcp/releases) and double-click it.
 
 ### Claude Code
 
@@ -102,11 +115,40 @@ Typing meant for Spotlight or a note lands in the passcode field instead, and wr
 count toward the phone's lockout. Keep Auto-Lock long enough for the session, and expect
 the agent to screenshot before it types.
 
+### What an agent can do
+
+The agent drives the device as you would: whatever you could tap or type on the phone, it can
+too. That includes buying things, sending messages, changing settings and deleting data. It
+acts on what it sees in screenshots, and it can misread them or tap the wrong spot. Watch what
+it does, give it narrow tasks, and stop it (call `release`, or quit the client) if it heads
+somewhere you didn't intend. Screen Mirror lets you take over at any moment: your own mouse
+or keyboard input in its window wins over the agent's.
+
+### What it runs and what it sends
+
+The server makes no network connections and collects nothing. It runs `/usr/bin/osascript`
+to send Screen Mirror's AppleScript commands and `/usr/bin/sips` to resize screenshots, which
+it writes to a temporary file and deletes straight after reading. Screenshots, the text you
+ask it to type and every tool result go to the AI client you use, and from there to that
+client's model provider, under that provider's terms. See the
+[privacy policy](https://toolbunch.com/screenmirror-mcp/privacy-policy/).
+
+### Updating
+
+- **Claude Desktop**: `.mcpb` extensions don't update themselves. Download the new one from
+  the releases and double-click it.
+- **Claude Code and Codex plugins**: update the marketplace (`/plugin marketplace update
+  screenmirror` in Claude Code, `codex plugin marketplace upgrade` in Codex).
+- **`npx -y screenmirror-mcp`**: picks up the newest version on its own.
+
+When Screen Mirror changes its scripting interface, a matching screenmirror-mcp release comes
+out first. An `INCOMPATIBLE` error says which of the two to update.
+
 ## Tools
 
 | Tool | Does |
 |---|---|
-| `list_mirrors` | Devices Screen Mirror knows: name, window id (0 when not mirrored now), whether control is connected |
+| `list_mirrors` | Devices Screen Mirror knows: name, window id (0 when not mirrored now), whether control is connected, and `connected_without_window` for a device that is plugged in but has no Screen Mirror window (for example after the free trial ends) |
 | `screenshot` | The device screen as an image (`max_size` caps the longest edge, default 1200; 0 for full resolution) |
 | `play` | Sends a step script — any mix of mouse, keys, system buttons and waits |
 | `type_text` | Types text (US layout) |
@@ -155,6 +197,8 @@ released together with its modifier.
 | -600 | Screen Mirror is not running |
 | -1743 | Automation permission denied |
 | -1708 | Screen Mirror is older than 2.52 and cannot be scripted: update it from the [Mac App Store](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8) |
+| | "runs only on macOS": the server is running on Windows or Linux, where Screen Mirror can't run |
+| | "connected, but Screen Mirror has no window open": the device is plugged in but not shown, for example because Screen Mirror's free trial has ended |
 
 If Screen Mirror's interface version is not 1, every tool fails with an error that starts
 with `INCOMPATIBLE`, says no tool will work, names both versions, and says whether Screen
@@ -222,6 +266,7 @@ printf '%s\n%s\n' \
 
 ```bash
 npm run reference     # regenerate docs/REFERENCE.md
+npm run check         # offline checks: protocol, macOS guard, versions, npm contents, links
 ```
 
 ```bash
@@ -236,9 +281,22 @@ The version lives in `package.json`; `npm run sync-version` copies it into
 `manifest.json` and `.claude-plugin/`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
 project's conventions.
 
+## Feedback and support
+
+- **Bugs and feature requests**: [GitHub Issues](https://github.com/toolbunch/screenmirror-mcp/issues).
+- **Questions, comments and anything private**: email **tools@toolbunch.com**.
+- **Security problems**: email, not a public issue. See [SECURITY.md](SECURITY.md).
+
+Changes in each version are in [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 MIT License: see [LICENSE](LICENSE). Copyright 2026 Toolbunch LLC. Screen Mirror itself is
 a separate app, from the
 [Mac App Store](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8), and is
 not covered by this license.
+
+Screen Mirror and Toolbunch are names of Toolbunch LLC. The MIT license covers this code, not
+those names: a fork must use a name of its own.
+
+Made by [Toolbunch LLC](https://toolbunch.com) · tools@toolbunch.com

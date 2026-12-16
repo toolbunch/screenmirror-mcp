@@ -1,18 +1,26 @@
 {
   "name": "screenmirror",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Drive an iPhone or iPad mirrored in the Screen Mirror app: keys, text, pointer, system buttons and screenshots.",
   "author": {
-    "name": "Toolbunch LLC"
+    "name": "Toolbunch LLC",
+    "email": "tools@toolbunch.com",
+    "url": "https://toolbunch.com"
   },
   "license": "MIT",
-  "homepage": "https://github.com/toolbunch/screenmirror-mcp",
+  "homepage": "https://toolbunch.com/screenmirror-mcp/",
   "repository": "https://github.com/toolbunch/screenmirror-mcp",
+  "documentationUrl": "https://github.com/toolbunch/screenmirror-mcp#readme",
+  "supportUrl": "https://github.com/toolbunch/screenmirror-mcp/issues",
+  "privacyPolicyUrl": "https://toolbunch.com/screenmirror-mcp/privacy-policy/",
   "keywords": [
     "screen-mirror",
     "iphone",
     "ipad",
     "mcp"
   ],
-  "icon": "assets/ScreenMirror.png"
+  "icon": "assets/ScreenMirror.png",
+  "network": {
+    "hosts": []
+  }
 }
