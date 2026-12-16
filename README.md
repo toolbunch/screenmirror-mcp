@@ -62,6 +62,7 @@ codex plugin marketplace add toolbunch/screenmirror-mcp
 ```
 
 Then run `codex`, type `/plugins`, and install **Screen Mirror**. Start a new session to use it.
+Codex asks you to approve each Screen Mirror tool call unless you allow them for the session.
 
 Or the server only, in `~/.codex/config.toml`:
 

@@ -11,7 +11,8 @@
   It is now listed as not mirrored, with `connected_without_window: true`, and the tools say
   the user must open it in Screen Mirror, or buy Screen Mirror if its trial has ended.
 - **Codex plugin.** `codex plugin marketplace add toolbunch/screenmirror-mcp` installs the server
-  and the `drive-mirrored-phone` skill.
+  and the `drive-mirrored-phone` skill. It has its own `.codex-plugin/mcp.json`, because Codex
+  doesn't expand `${CLAUDE_PLUGIN_ROOT}`.
 - **Node.js 20 or later** is now required. Node 18 is past its end of life. Claude Desktop brings
   its own Node.
 - Support: GitHub Issues for bugs and ideas, tools@toolbunch.com for anything private, and a

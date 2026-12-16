@@ -18,8 +18,10 @@
 - `package.json`: the npm package (`npx screenmirror-mcp`), and the single source of the version.
 - `.claude-plugin/`, `.mcp.json`, `skills/drive-mirrored-phone/SKILL.md`: the Claude Code plugin.
   The repo is its own plugin marketplace.
-- `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`: the same plugin for Codex. It
-  reuses `.mcp.json` and `skills/`.
+- `.codex-plugin/plugin.json`, `.codex-plugin/mcp.json`, `.agents/plugins/marketplace.json`: the
+  same plugin for Codex, reusing `skills/`. Codex doesn't expand `${CLAUDE_PLUGIN_ROOT}` and
+  starts servers in the user's working folder, so its `mcp.json` runs `node server.js` with
+  `"cwd": "."`, which Codex resolves to the plugin folder.
 - `scripts/`: `sync-version.mjs`, `make-reference.mjs`, `pack.sh`, `check.mjs`.
 - `.github/`: issue templates, `check.yml` (runs `npm run check` on every PR) and `release.yml`
   (on a `v*` tag: publishes to npm and creates the GitHub Release with the `.mcpb`).
