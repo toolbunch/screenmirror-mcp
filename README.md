@@ -147,7 +147,7 @@ out first. An `INCOMPATIBLE` error says which of the two to update.
 
 | Tool | Does |
 |---|---|
-| `list_mirrors` | Devices Screen Mirror knows: name, window id (0 when not mirrored now), whether control is connected |
+| `list_mirrors` | Devices Screen Mirror knows: name, window id (0 when not mirrored now), whether control is connected, and `connected_without_window` for a device that is plugged in but has no Screen Mirror window (for example after the free trial ends) |
 | `screenshot` | The device screen as an image (`max_size` caps the longest edge, default 1200; 0 for full resolution) |
 | `play` | Sends a step script — any mix of mouse, keys, system buttons and waits |
 | `type_text` | Types text (US layout) |
@@ -197,6 +197,7 @@ released together with its modifier.
 | -1743 | Automation permission denied |
 | -1708 | Screen Mirror is older than 2.52 and cannot be scripted: update it from the [Mac App Store](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8) |
 | | "runs only on macOS": the server is running on Windows or Linux, where Screen Mirror can't run |
+| | "connected, but Screen Mirror has no window open": the device is plugged in but not shown, for example because Screen Mirror's free trial has ended |
 
 If Screen Mirror's interface version is not 1, every tool fails with an error that starts
 with `INCOMPATIBLE`, says no tool will work, names both versions, and says whether Screen
