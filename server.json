@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.toolbunch/screenmirror-mcp",
+  "title": "Screen Mirror MCP",
+  "description": "Let AI agents drive multiple iPhones and iPads, camera included, with Screen Mirror on your Mac.",
+  "version": "3.0.3",
+  "repository": {
+    "url": "https://github.com/toolbunch/screenmirror-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://toolbunch.com/screenmirror-mcp/",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/toolbunch/screenmirror-mcp/main/assets/ScreenMirror.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "screenmirror-mcp",
+      "version": "3.0.3",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

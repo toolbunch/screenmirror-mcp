@@ -1,7 +1,7 @@
 {
   "name": "screenmirror",
-  "version": "3.0.2",
-  "description": "Drive an iPhone or iPad mirrored in the Screen Mirror app: keys, text, pointer, system buttons and screenshots.",
+  "version": "3.0.3",
+  "description": "Let AI agents drive multiple iPhones and iPads, camera included, with Screen Mirror on your Mac.",
   "author": {
     "name": "Toolbunch LLC",
     "email": "tools@toolbunch.com",
@@ -17,6 +17,11 @@
     "screen-mirror",
     "iphone",
     "ipad",
+    "ios",
+    "macos",
+    "iphone-mirror",
+    "camera",
+    "automation",
     "mcp"
   ],
   "icon": "assets/ScreenMirror.png",

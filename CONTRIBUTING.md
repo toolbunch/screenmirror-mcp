@@ -2,7 +2,7 @@
 
 ## Layout
 
-- `server.js`: the whole server. Node 18+, no dependencies, MCP over stdio, shelling out to
+- `server.js`: the whole server. Node 20+, no dependencies, MCP over stdio, shelling out to
   `/usr/bin/osascript`. It contains:
   - the AppleScript snippets, with values passed through `argv` and never spliced into the source
   - the error-number mapping
@@ -24,15 +24,20 @@
   `${CLAUDE_PLUGIN_ROOT}`, which only Claude Code expands, so keep the two in step. Codex-only
   settings (display name, icon, links) go under `extensions."com.openai"` in `plugin.json`.
 - `scripts/`: `sync-version.mjs`, `make-reference.mjs`, `pack.sh`, `check.mjs`.
+- `server.json`: the [MCP Registry](https://registry.modelcontextprotocol.io) entry,
+  `io.github.toolbunch/screenmirror-mcp`. It must equal `mcpName` in `package.json`, and its
+  description is at most 100 characters.
+- `glama.json`: names the maintainers of the [Glama](https://glama.ai/mcp/servers) listing.
 - `.github/`: issue templates, `check.yml` (runs `npm run check` on every PR) and `release.yml`
-  (on a `v*` tag: publishes to npm and creates the GitHub Release with the `.mcpb`).
+  (on a `v*` tag: publishes to npm, creates the GitHub Release with the `.mcpb`, then publishes
+  `server.json` to the MCP Registry).
 - `CHANGELOG.md`: one section per version, `## <version>`. The release notes are taken from it.
 - `docs/REFERENCE.md`: the exact text each client is given. It is generated.
 
 ## Commands
 
 ```bash
-npm run sync-version   # copy package.json's version into manifest.json and the plugin manifests
+npm run sync-version   # copy package.json's version into manifest.json, server.json and the plugin manifests
 npm run check          # offline checks; CI runs the same
 npm run reference      # regenerate docs/REFERENCE.md from the server's own replies
 npm run pack:mcpb      # dist/screenmirror-mcp-<version>.mcpb

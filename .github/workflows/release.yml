@@ -1,7 +1,8 @@
 # Runs when a version tag is pushed: git tag v3.0.3 && git push origin v3.0.3
 # Publishes to npm through npm's trusted publishing (no token is stored; set it up once on
-# npmjs.com, see the package's Settings > Trusted Publisher) and creates the GitHub Release
-# with the Claude Desktop extension attached.
+# npmjs.com, see the package's Settings > Trusted Publisher), creates the GitHub Release
+# with the Claude Desktop extension attached, and publishes server.json to the MCP Registry
+# (signed in with this workflow's GitHub identity, so no token is stored there either).
 name: release
 
 on:
@@ -10,7 +11,7 @@ on:
 
 permissions:
   contents: write # create the GitHub Release
-  id-token: write # npm trusted publishing and provenance
+  id-token: write # npm trusted publishing and provenance, MCP Registry sign-in
 
 jobs:
   release:
@@ -45,3 +46,23 @@ jobs:
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 \
             && gh release upload "$GITHUB_REF_NAME" "dist/screenmirror-mcp-$VERSION.mcpb" --clobber \
             || gh release create "$GITHUB_REF_NAME" "dist/screenmirror-mcp-$VERSION.mcpb" --title "screenmirror-mcp $VERSION" --notes-file notes.md
+      # The registry checks that npm's screenmirror-mcp@VERSION carries the same mcpName, so this
+      # runs after the npm publish. mcp-publisher is pinned and its signature verified, as the
+      # registry's GitHub Actions guide asks.
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Publish to the MCP Registry
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.1
+        run: |
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl -fsSLO "$base/$archive"
+          curl -fsSLO "$base/$archive.sigstore.json"
+          cosign verify-blob "$archive" --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com
+          tar xzf "$archive" mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

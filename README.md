@@ -1,6 +1,6 @@
 # screenmirror-mcp
 
-**Version 3.0.2**
+**Version 3.0.3**
 
 An MCP server that lets an AI agent drive an iPhone or iPad mirrored in
 [Screen Mirror](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8) for macOS: press keys, type text, move and click the

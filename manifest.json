@@ -2,8 +2,8 @@
   "manifest_version": "0.3",
   "name": "screenmirror-mcp",
   "display_name": "Screen Mirror MCP",
-  "version": "3.0.2",
-  "description": "Drive an iPhone or iPad mirrored in the Screen Mirror app: keys, text, pointer, system buttons and screenshots.",
+  "version": "3.0.3",
+  "description": "Let AI agents drive multiple iPhones and iPads, camera included, with Screen Mirror on your Mac.",
   "long_description": "Screen Mirror MCP lets Claude control a device mirrored in the Screen Mirror app for macOS, through Screen Mirror's own scripting interface. Claude can press keys and type text, move and click the pointer, scroll, press the device's Home, volume and other system buttons, and take a screenshot to see the result.\n\nRequires macOS, Screen Mirror 2.52 or later (Mac App Store: https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=mcpb&mt=8), and a mirrored device with control connected. The pointer needs AssistiveTouch on the device (Settings > Accessibility > Touch). The first time it is used, macOS asks to let Claude control Screen Mirror (System Settings > Privacy & Security > Automation).",
   "author": {
     "name": "Toolbunch LLC",
@@ -57,7 +57,10 @@
     "screen mirror",
     "iphone",
     "ipad",
+    "ios",
     "mirroring",
+    "iphone mirror",
+    "camera",
     "automation"
   ],
   "compatibility": {

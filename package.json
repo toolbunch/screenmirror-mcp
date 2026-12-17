@@ -1,7 +1,8 @@
 {
   "name": "screenmirror-mcp",
-  "version": "3.0.2",
-  "description": "MCP server that drives an iPhone or iPad mirrored in the Screen Mirror app: keys, text, pointer, system buttons and screenshots.",
+  "version": "3.0.3",
+  "mcpName": "io.github.toolbunch/screenmirror-mcp",
+  "description": "Let AI agents drive multiple iPhones and iPads, camera included, with Screen Mirror on your Mac.",
   "license": "MIT",
   "author": {
     "name": "Toolbunch LLC",
@@ -19,7 +20,16 @@
     "screen-mirror",
     "iphone",
     "ipad",
-    "macos"
+    "ios",
+    "macos",
+    "iphone-mirror",
+    "iphone-mirroring",
+    "ipad-mirror",
+    "camera",
+    "automation",
+    "claude",
+    "codex",
+    "ai-agent"
   ],
   "bin": {
     "screenmirror-mcp": "server.js"

@@ -49,8 +49,20 @@ check('versions match package.json', () => {
   for (const f of ['.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json']) {
     for (const p of json(f).plugins) assert(p.version === version, `${f} says ${p.version}`);
   }
+  const server = json('server.json');
+  assert(server.version === version, `server.json says ${server.version}`);
+  for (const p of server.packages) assert(p.version === version, `server.json package ${p.identifier} says ${p.version}`);
   assert(read('README.md').includes(`**Version ${version}**`), 'README.md version line');
   assert(read('CHANGELOG.md').includes(`## ${version}`), 'CHANGELOG.md has no entry for this version');
+});
+
+check('MCP Registry entry matches package.json', () => {
+  const pkg = json('package.json');
+  const server = json('server.json');
+  assert(pkg.mcpName === server.name, `package.json mcpName ${pkg.mcpName} differs from server.json name ${server.name}`);
+  assert(server.description.length <= 100, `server.json description is ${server.description.length} characters; the registry allows 100`);
+  const npm = server.packages.find((p) => p.registryType === 'npm');
+  assert(npm && npm.identifier === pkg.name, 'server.json has no npm package named like package.json');
 });
 
 check('docs/REFERENCE.md is up to date', () => {

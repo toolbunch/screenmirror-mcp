@@ -16,6 +16,12 @@ for (const file of [
   else json.version = version;
   fs.writeFileSync(new URL(file, root), `${JSON.stringify(json, null, 2)}\n`);
 }
+// server.json: the MCP Registry entry. Its own version and the npm package's.
+const server = read('server.json');
+server.version = version;
+server.packages.forEach((p) => { p.version = version; });
+fs.writeFileSync(new URL('server.json', root), `${JSON.stringify(server, null, 2)}\n`);
+
 const readme = new URL('README.md', root);
 fs.writeFileSync(readme, fs.readFileSync(readme, 'utf8')
   .replace(/^\*\*Version [^*]+\*\*$/m, `**Version ${version}**`));
