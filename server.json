@@ -3,7 +3,7 @@
   "name": "io.github.toolbunch/screenmirror-mcp",
   "title": "Screen Mirror MCP",
   "description": "Let AI agents drive multiple iPhones and iPads, camera included, with Screen Mirror on your Mac.",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "repository": {
     "url": "https://github.com/toolbunch/screenmirror-mcp",
     "source": "github"
@@ -22,7 +22,7 @@
     {
       "registryType": "npm",
       "identifier": "screenmirror-mcp",
-      "version": "3.0.3",
+      "version": "3.0.4",
       "transport": {
         "type": "stdio"
       }

@@ -1,6 +1,6 @@
 # screenmirror-mcp
 
-**Version 3.0.3**
+**Version 3.0.4**
 
 [![Screen Mirror MCP on Glama](https://glama.ai/mcp/servers/toolbunch/screenmirror-mcp/badge)](https://glama.ai/mcp/servers/toolbunch/screenmirror-mcp)
 
