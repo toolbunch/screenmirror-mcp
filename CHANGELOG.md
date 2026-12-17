@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0.4
+
+No change to what the server does.
+
+- **Releases publish to npm by themselves again.** 3.0.3 had to be published to npm by hand:
+  the release workflow's trusted publishing sign-in failed, and npm fell back to a placeholder
+  token and reported a misleading 404. The workflow no longer sets that placeholder, uses npm 11,
+  and logs the publish in detail.
+
 ## 3.0.3
 
 No change to what the server does.

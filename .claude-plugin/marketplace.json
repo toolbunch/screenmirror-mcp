@@ -11,7 +11,7 @@
       "name": "screenmirror",
       "source": "./",
       "description": "Let AI agents drive multiple iPhones and iPads, camera included, with Screen Mirror on your Mac.",
-      "version": "3.0.3"
+      "version": "3.0.4"
     }
   ]
 }
