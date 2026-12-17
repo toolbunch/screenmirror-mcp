@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.0.3
+
+No change to what the server does.
+
+- **Listed in the official MCP Registry** as `io.github.toolbunch/screenmirror-mcp`.
+  `package.json` carries the matching `mcpName`, `server.json` holds the entry, and each release
+  publishes it.
+- New short description everywhere: "Let AI agents drive multiple iPhones and iPads, camera
+  included, with Screen Mirror on your Mac."
+- More keywords, so the package is easier to find on npm.
+- `glama.json` names the maintainers of the Glama listing.
+
 ## 3.0.2
 
 - **macOS only, with a clear error elsewhere.** On Windows or Linux the server still starts,
