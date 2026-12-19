@@ -3,6 +3,7 @@
 **Version 3.0.4**
 
 [![Screen Mirror MCP on Glama](https://glama.ai/mcp/servers/toolbunch/screenmirror-mcp/badge)](https://glama.ai/mcp/servers/toolbunch/screenmirror-mcp)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/toolbunch/screenmirror-mcp)
 
 An MCP server that lets an AI agent drive an iPhone or iPad mirrored in
 [Screen Mirror](https://apps.apple.com/app/apple-store/id1612180624?pt=120794097&ct=github&mt=8) for macOS: press keys, type text, move and click the
